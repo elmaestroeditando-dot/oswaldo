@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salobre · El camarón ecuatoriano, del estero al contenedor</title>
+<meta name="description" content="Sitio informativo sobre el camarón ecuatoriano: su origen en El Oro, las provincias productoras, cómo se cría y se exporta, y lo que aporta a la economía del país.">
+<meta name="theme-color" content="#0d3b44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d3b44'/%3E%3Cpath d='M9 21c0-6 4-10 10-10 2 0 3 1 3 3s-2 3-4 3c-3 0-4 2-4 4' fill='none' stroke='%23d4a64a' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --pet:#0d3b44; --pet-2:#092b32; --bone:#f6f2e8; --sand:#ebe3d0; --sand-2:#dfd3b8;
+  --graf:#2a2e31; --graf-2:#4a4f53; --ocre:#865c10; --ocre-l:#d4a64a; --line:#cfc5ac;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif; --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --w:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bone);color:var(--graf);font-family:var(--sans);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--pet)}
+.wrap{width:100%;max-width:var(--w);margin:0 auto;padding:0 20px}
+.skip{position:absolute;left:12px;top:-60px;background:var(--ocre-l);color:#1b1b1b;padding:10px 16px;border-radius:6px;z-index:100;font-weight:600;text-decoration:none}
+.skip:focus{top:10px}
+:focus-visible{outline:3px solid var(--ocre-l);outline-offset:3px;border-radius:3px}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0;letter-spacing:-.01em;color:var(--pet)}
+.eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--ocre);margin:0 0 14px}
+.dark .eyebrow{color:var(--ocre-l)}
+
+/* header */
+header.top{position:fixed;inset:0 0 auto 0;z-index:50;background:rgba(9,43,50,.92);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid rgba(255,255,255,.08)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--serif);font-size:1.7rem;color:#f6f2e8;text-decoration:none;letter-spacing:.01em;display:flex;align-items:center;gap:10px}
+.brand i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--ocre-l)}
+nav ul{list-style:none;margin:0;padding:0;display:flex;gap:6px}
+nav a{display:block;padding:8px 14px;border-radius:999px;color:#d8e2e3;text-decoration:none;font-size:.95rem;font-weight:500}
+nav a:hover{color:#fff;background:rgba(255,255,255,.08)}
+nav a.act{color:#1b1b1b;background:var(--ocre-l)}
+#burger{display:none;background:none;border:1px solid rgba(255,255,255,.3);color:#f6f2e8;width:44px;height:44px;border-radius:8px;cursor:pointer;align-items:center;justify-content:center;flex-direction:column;gap:5px;padding:0}
+#burger span{display:block;width:20px;height:2px;background:currentColor;transition:transform .25s,opacity .25s}
+#burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+#burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+#burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+
+/* hero */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#f6f2e8;background:var(--pet-2);overflow:hidden}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(9,43,50,.55) 0%,rgba(9,43,50,.2) 40%,rgba(9,43,50,.92) 100%)}
+.hero .wrap{position:relative;z-index:2;padding-bottom:72px;padding-top:120px}
+.hero h1{color:#f6f2e8;font-size:clamp(4rem,15vw,9.5rem);line-height:.9;font-weight:500;letter-spacing:-.02em}
+.hero .lema{font-family:var(--serif);font-style:italic;font-size:clamp(1.25rem,3.2vw,1.9rem);max-width:640px;margin:22px 0 30px;color:#ece4d0;line-height:1.3}
+.btn{display:inline-block;background:var(--ocre-l);color:#1b1b1b;padding:14px 26px;border-radius:999px;font-weight:600;text-decoration:none;font-size:.98rem}
+.btn:hover{background:#e3b95f}
+.dark .btn,.dark .btn:hover{color:#1b1b1b}
+.hero small{display:block;margin-top:26px;color:#b9c9cb;font-size:.82rem}
+
+/* secciones */
+section{padding:96px 0}
+.dark{background:var(--pet);color:#e3ebec}
+.dark h2,.dark h3{color:#f6f2e8}
+.dark a{color:var(--ocre-l)}
+.sand{background:var(--sand)}
+h2{font-size:clamp(2.1rem,5vw,3.4rem);margin-bottom:22px}
+h3{font-size:1.55rem;margin-bottom:10px}
+.lead{font-size:1.14rem;max-width:68ch}
+.two{display:grid;gap:40px;grid-template-columns:1fr}
+@media(min-width:900px){.two{grid-template-columns:1.1fr .9fr;gap:64px;align-items:center}}
+
+/* vista rápida */
+.facts{display:grid;gap:16px;grid-template-columns:1fr;margin-top:44px}
+@media(min-width:760px){.facts{grid-template-columns:repeat(3,1fr)}}
+.fact{border-top:2px solid var(--ocre);padding:18px 0 0}
+.fact b{display:block;font-family:var(--serif);font-size:2.6rem;font-weight:500;color:var(--pet);line-height:1}
+.fact span{display:block;margin-top:8px;color:var(--graf-2);font-size:.97rem}
+.q3{display:grid;gap:14px;grid-template-columns:1fr;margin-top:48px;counter-reset:q}
+@media(min-width:760px){.q3{grid-template-columns:repeat(3,1fr)}}
+.q3 div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 20px;counter-increment:q;position:relative}
+.q3 div::before{content:"0" counter(q);font-family:var(--serif);color:var(--ocre);font-size:1.4rem;display:block;margin-bottom:6px}
+.q3 p{margin:0;font-family:var(--serif);font-size:1.18rem;line-height:1.35;color:var(--pet)}
+
+/* figuras */
+figure{margin:0}
+figure img{border-radius:8px;width:100%;object-fit:cover}
+figcaption{font-size:.84rem;color:var(--graf-2);margin-top:8px;line-height:1.45}
+.dark figcaption{color:#aebfc2}
+
+/* línea de tiempo */
+.tl{list-style:none;margin:40px 0 0;padding:0 0 0 26px;border-left:2px solid var(--sand-2);position:relative}
+.tl li{position:relative;padding:0 0 30px 22px}
+.tl li::before{content:"";position:absolute;left:-35px;top:7px;width:14px;height:14px;border-radius:50%;background:var(--bone);border:3px solid var(--ocre)}
+.tl li.hl::before{background:var(--ocre);}
+.tl time{font-family:var(--serif);font-size:1.65rem;color:var(--pet);display:block;line-height:1.1}
+.tl p{margin:4px 0 0;max-width:60ch}
+.tl .tag{display:inline-block;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--ocre);margin-bottom:2px}
+
+/* cifras */
+.nums{display:grid;gap:22px;grid-template-columns:1fr 1fr;margin:44px 0}
+@media(min-width:860px){.nums{grid-template-columns:repeat(4,1fr)}}
+.num{border-left:2px solid var(--ocre-l);padding-left:16px}
+.num b{font-family:var(--serif);font-weight:500;font-size:clamp(2rem,5vw,3rem);line-height:1;color:var(--pet);display:block}
+.dark .num b{color:#f6f2e8}
+.num span{display:block;font-size:.9rem;margin-top:6px;color:var(--graf-2)}
+.dark .num span{color:#b9c9cb}
+
+/* barras */
+.chartbox{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px 22px}
+.dark .chartbox{background:var(--pet-2);border-color:rgba(255,255,255,.12)}
+.chartbox h3{font-size:1.3rem;margin-bottom:4px}
+.chartbox .sub{font-size:.88rem;color:var(--graf-2);margin:0 0 20px}
+.dark .chartbox .sub{color:#aebfc2}
+.hbar{display:grid;grid-template-columns:96px 1fr 52px;gap:12px;align-items:center;margin:12px 0;font-size:.95rem}
+.hbar .t{background:var(--sand);height:22px;border-radius:4px;overflow:hidden}
+.hbar .t div{height:100%;width:0;background:var(--pet);border-radius:4px;transition:width 1.3s cubic-bezier(.2,.7,.2,1)}
+.hbar.oro .t div{background:var(--ocre-l)}
+.hbar.oro .l,.hbar.oro .v{font-weight:700;color:var(--ocre)}
+.hbar .v{text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:10px;height:260px;border-bottom:2px solid #5d7e84;padding:0 4px}
+.col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%}
+.col .v{font-size:.85rem;font-weight:600;margin-bottom:6px;color:#f6f2e8;font-variant-numeric:tabular-nums;white-space:nowrap}
+.col .b{width:100%;max-width:74px;height:0;background:#6fa0a8;border-radius:4px 4px 0 0;transition:height 1.4s cubic-bezier(.2,.7,.2,1)}
+.col.last .b{background:var(--ocre-l)}
+.cl{display:flex;gap:10px;padding:8px 4px 0}
+.cl span{flex:1;text-align:center;font-size:.88rem;color:#aebfc2}
+
+/* proceso */
+.steps{list-style:none;margin:44px 0 0;padding:0;display:grid;gap:14px;counter-reset:s;grid-template-columns:1fr}
+@media(min-width:760px){.steps{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.steps{grid-template-columns:repeat(3,1fr)}}
+.steps li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:22px 20px;counter-increment:s}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--serif);font-size:1.9rem;color:var(--ocre);display:block;line-height:1;margin-bottom:8px}
+.steps h3{font-size:1.25rem;color:var(--pet)}
+.steps p{margin:0;font-size:.97rem;color:var(--graf-2)}
+.imgs{display:grid;gap:18px;grid-template-columns:1fr;margin-top:44px}
+@media(min-width:760px){.imgs{grid-template-columns:1fr 1fr}}
+.imgs img{aspect-ratio:4/3}
+
+/* explora */
+.map{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--sand)}
+.map iframe{display:block;width:100%;height:380px;border:0}
+.curio{display:grid;gap:14px;grid-template-columns:1fr;margin:36px 0 0}
+@media(min-width:760px){.curio{grid-template-columns:repeat(3,1fr)}}
+.curio div{border-left:3px solid var(--ocre);padding:4px 0 4px 16px}
+.curio b{font-family:var(--serif);font-size:1.25rem;font-weight:500;color:var(--pet);display:block;margin-bottom:4px}
+.curio p{margin:0;font-size:.96rem;color:var(--graf-2)}
+.quiz{background:var(--pet);color:#e3ebec;border-radius:14px;padding:30px 24px;margin-top:56px}
+.quiz h3{color:#f6f2e8}
+#qprog{font-size:.88rem;color:#aebfc2;margin:0 0 14px}
+.q{font-family:var(--serif);font-size:1.4rem;line-height:1.3;margin:0 0 18px;color:#f6f2e8}
+.opts{display:grid;gap:10px}
+.opts button,.next{font:inherit;cursor:pointer;border-radius:8px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#f6f2e8;padding:13px 16px;text-align:left;font-size:1rem}
+.opts button:hover:not(:disabled){background:rgba(255,255,255,.08)}
+.opts button:disabled{cursor:default}
+.opts button.ok{background:#2f6b4f;border-color:#6dbf97;color:#fff}
+.opts button.no{background:#7a2e2a;border-color:#d98a85;color:#fff}
+.fb{min-height:1.6em;margin:16px 0 0;color:#e3ebec}
+.next{background:var(--ocre-l);color:#1b1b1b;border-color:var(--ocre-l);font-weight:600;margin-top:14px;text-align:center}
+.score{font-family:var(--serif);font-size:3.4rem;margin:0;color:var(--ocre-l)}
+
+/* fuentes */
+.src{counter-reset:f;list-style:none;padding:0;margin:30px 0 0}
+.src li{counter-increment:f;padding:16px 0 16px 46px;border-top:1px solid var(--line);position:relative}
+.src li::before{content:counter(f);position:absolute;left:0;top:14px;width:32px;height:32px;border-radius:50%;background:var(--pet);color:#f6f2e8;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:.9rem}
+.src b{font-weight:600;color:var(--pet)}
+.src a{word-break:break-word}
+.note{background:#fff;border:1px solid var(--line);border-left:4px solid var(--ocre);border-radius:8px;padding:22px 22px;margin-top:34px}
+.note h3{font-size:1.3rem}
+.note ul{margin:8px 0 0;padding-left:20px}
+.note li{margin:6px 0;font-size:.97rem}
+.tw{overflow-x:auto;margin-top:18px}
+table{border-collapse:collapse;width:100%;font-size:.88rem;min-width:620px}
+th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{background:var(--pet);color:#f6f2e8;font-weight:600}
+td a{word-break:break-word}
+
+footer{background:var(--pet-2);color:#b9c9cb;padding:40px 0;font-size:.92rem;text-align:center}
+footer b{color:#f6f2e8;font-family:var(--serif);font-weight:500;font-size:1.2rem}
+
+/* reveal */
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s ease}
+.js .rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rv{opacity:1;transform:none;transition:none}
+  .hbar .t div,.col .b{transition:none}
+}
+
+/* móvil */
+@media(max-width:860px){
+  #burger{display:flex}
+  nav{position:absolute;top:64px;left:0;right:0;background:var(--pet-2);border-bottom:1px solid rgba(255,255,255,.1);display:none;padding:10px 20px 18px}
+  nav.open{display:block}
+  nav ul{flex-direction:column;gap:2px}
+  nav a{padding:13px 14px;font-size:1.05rem}
+  section{padding:68px 0}
+  .hbar{grid-template-columns:78px 1fr 46px;gap:8px;font-size:.88rem}
+  .cols{height:220px}
+  .map iframe{height:320px}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#inicio"><i></i>Salobre</a>
+    <button id="burger" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir el menú"><span></span><span></span><span></span></button>
+    <nav id="menu" aria-label="Principal">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#historia">Origen</a></li>
+        <li><a href="#proceso">Del estero al mundo</a></li>
+        <li><a href="#explora">Explora</a></li>
+        <li><a href="#fuentes">Fuentes</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="contenido">
+
+<!-- INICIO -->
+<section id="inicio" class="hero dark" style="padding:0">
+  <img src="images/estuario-guayas.jpg" alt="Imagen de satélite del estuario del Guayas, con piscinas camaroneras que bordean los esteros entre manglares" fetchpriority="high">
+  <div class="wrap">
+    <p class="eyebrow">Ecuador · Acuicultura</p>
+    <h1>Salobre</h1>
+    <p class="lema">Del estero al contenedor: la historia del camarón que nació en El Oro y llegó al mundo.</p>
+    <a class="btn" href="#intro">Empezar a leer</a>
+    <small>Imagen: NASA Earth Observatory (Landsat 8), 29 de agosto de 2024. Dominio público.</small>
+  </div>
+</section>
+
+<section id="intro">
+  <div class="wrap">
+    <div class="two">
+      <div class="rv">
+        <p class="eyebrow">Introducción</p>
+        <h2>Un animal pequeño que sostiene una parte grande del país</h2>
+        <p class="lead">Hace poco más de medio siglo, unas cuantas piscinas cavadas junto a un estero de la provincia de El Oro dieron comienzo a una industria. Hoy el camarón es el producto que más dólares deja en las exportaciones ecuatorianas y emplea a cientos de miles de personas, muchas de ellas mujeres.</p>
+        <p class="lead">Este sitio recorre esa historia en tres pasos: de dónde viene, cómo se cría y se vende, y qué significa para la economía. Todas las cifras tienen su fuente al final de la página.</p>
+      </div>
+      <figure class="rv">
+        <img src="images/camaroneras-santa-teresa.jpg" alt="Piscinas camaroneras rodeadas de vegetación verde, con agua quieta y una pequeña caseta al fondo" loading="lazy" width="1280" height="960">
+        <figcaption>Camaroneras entre esteros y vegetación. El archivo de origen las titula «Camaroneras de Santa Teresa» y no precisa el país. Foto: Luis albert255, CC BY-SA 4.0.</figcaption>
+      </figure>
+    </div>
+
+    <div class="facts rv">
+      <div class="fact"><b>1968</b><span>nace en Arenillas, El Oro, la primera compañía camaronera del país.</span></div>
+      <div class="fact"><b>15&nbsp;%</b><span>de la superficie camaronera nacional está hoy en El Oro, la segunda provincia después de Guayas.</span></div>
+      <div class="fact"><b>USD&nbsp;8.401&nbsp;M</b><span>exportó el sector en 2025, por encima del petróleo (USD 7.750 millones).</span></div>
+    </div>
+
+    <div class="q3 rv">
+      <div><p>¿Dónde y cuándo empezó el cultivo de camarón en el Ecuador?</p></div>
+      <div><p>¿Qué provincias lo producen y qué lugar ocupa El Oro?</p></div>
+      <div><p>¿Cómo se cría, cómo se exporta y cuánto aporta a la economía?</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TEMA 1 -->
+<section id="historia" class="sand">
+  <div class="wrap">
+    <p class="eyebrow">Tema 1</p>
+    <h2>Origen y territorio</h2>
+    <p class="lead">La camaronicultura ecuatoriana no empezó en Guayaquil, aunque hoy Guayas concentre la mayor parte de las piscinas. Empezó en el sur, en El Oro, y creció a golpes de impulso, enfermedad y recuperación.</p>
+
+    <div class="two" style="margin-top:44px;align-items:start">
+      <ol class="tl rv" style="margin-top:0">
+        <li class="hl"><span class="tag">El Oro</span><time>1962</time><p>Según un estudio de la ESPOL sobre Arenillas, unos empresarios cierran el estero Punta Brava con un muro con compuerta: la primera forma de cultivo de camarón del país.</p></li>
+        <li class="hl"><span class="tag">El Oro</span><time>1968</time><p>Nace en la misma zona la compañía Langostinos Cía. Ltda., la primera camaronera como empresa. Allí se sitúa el comienzo oficial de la industria.</p></li>
+        <li><time>1969</time><p>El país tiene unas 300 hectáreas de piscinas camaroneras.</p></li>
+        <li><time>1981</time><p>Empieza a funcionar Semacua, el primer laboratorio comercial de postlarvas. Hasta entonces se sembraba con crías capturadas en el mar.</p></li>
+        <li><time>1989 – 1994</time><p>Dos enfermedades golpean al sector: el «síndrome de la gaviota» (1989) y el síndrome de Taura (1994).</p></li>
+        <li><time>2000</time><p>Llega el virus de la mancha blanca. Las exportaciones caen a 37.700 toneladas y la industria se contrae un 70 %, en plena crisis y dolarización.</p></li>
+        <li><time>2015</time><p>Las piscinas ya ocupan 213.032 hectáreas. Desde 2007, la industria crece cerca de un 12 % cada año.</p></li>
+        <li class="hl"><time>2025</time><p>Récord: USD 8.401 millones exportados. El camarón es, por primera vez en esta historia, el principal producto de exportación del país.</p></li>
+      </ol>
+
+      <div>
+        <div class="chartbox rv">
+          <h3>¿Dónde se cultiva hoy?</h3>
+          <p class="sub">Parte de las más de 230.000 hectáreas, por provincia (%)</p>
+          <div id="sbar">
+            <div class="hbar"><span class="l">Guayas</span><span class="t"><div data-w="60"></div></span><span class="v">60 %</span></div>
+            <div class="hbar oro"><span class="l">El Oro</span><span class="t"><div data-w="15"></div></span><span class="v">15 %</span></div>
+            <div class="hbar"><span class="l">Esmeraldas</span><span class="t"><div data-w="9"></div></span><span class="v">9 %</span></div>
+            <div class="hbar"><span class="l">Manabí</span><span class="t"><div data-w="9"></div></span><span class="v">9 %</span></div>
+            <div class="hbar"><span class="l">Santa Elena</span><span class="t"><div data-w="7"></div></span><span class="v">7 %</span></div>
+          </div>
+        </div>
+        <p class="rv" style="margin-top:22px"><b>El Oro en cifras.</b> En el sector de Arenillas había 2.909 hectáreas en producción según el estudio de la ESPOL (datos de 2007); la mayor, Cayancas, tenía 1.500. Es la cuna del cultivo y todavía hoy figura entre las provincias con más superficie.</p>
+      </div>
+    </div>
+
+    <div class="nums rv">
+      <div class="num"><b data-n="300">0</b><span>hectáreas de piscinas en 1969</span></div>
+      <div class="num"><b data-n="213032">0</b><span>hectáreas en 2015</span></div>
+      <div class="num"><b data-n="230000">0</b><span>hectáreas o más en la actualidad</span></div>
+      <div class="num"><b data-n="4000">0</b><span>compañías camaroneras registradas</span></div>
+    </div>
+
+    <figure class="rv" style="max-width:860px">
+      <img src="images/granjas-falso-color.jpg" alt="Imagen satelital en falso color del estuario del Guayas: la vegetación en rojo y una red de esteros y piscinas en tonos oscuros" loading="lazy" width="1280" height="853">
+      <figcaption>El estuario del Guayas en falso color (Landsat 8, 2024): la vegetación sana se ve en rojo y las piscinas forman una red de formas regulares junto a los esteros. Foto: NASA Earth Observatory, dominio público.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- TEMA 2 -->
+<section id="proceso" class="dark">
+  <div class="wrap">
+    <p class="eyebrow">Tema 2</p>
+    <h2>Del estero al mundo: crianza, exportación y economía</h2>
+    <p class="lead" style="color:#d4e0e2">Criar camarón es un trabajo de paciencia y medición: agua, alimento y muestreos constantes hasta una noche de cosecha. Después viene lo más veloz: hielo, empacadora, contenedor y barco.</p>
+
+    <div class="two" style="margin-top:44px;align-items:start">
+      <div class="chartbox rv">
+        <h3>Exportaciones de camarón</h3>
+        <p class="sub">Millones de libras exportadas por año</p>
+        <div class="cols" id="cols">
+          <div class="col"><span class="v">299</span><div class="b" data-v="299"></div></div>
+          <div class="col"><span class="v">322</span><div class="b" data-v="322"></div></div>
+          <div class="col"><span class="v">720</span><div class="b" data-v="720"></div></div>
+          <div class="col"><span class="v">1.491</span><div class="b" data-v="1491"></div></div>
+          <div class="col last"><span class="v">3.074</span><div class="b" data-v="3074"></div></div>
+        </div>
+        <div class="cl"><span>2009</span><span>2010</span><span>2015</span><span>2020</span><span>2025</span></div>
+      </div>
+      <div class="rv">
+        <h3>Cuánto vale</h3>
+        <p>En 2025 el sector exportó USD 8.401 millones, mientras que las exportaciones de petróleo cayeron un 19 % hasta USD 7.750 millones. En 2026 el ritmo sigue: entre enero y agosto se vendieron USD 6.561 millones, frente a 4.942 millones del mismo periodo de 2025.</p>
+        <p>Más del 90 % de lo que Ecuador exporta va a China, Europa y Estados Unidos. China compró el 54,3 % de las libras en 2025.</p>
+      </div>
+    </div>
+
+    <div class="nums rv">
+      <div class="num"><b data-n="320">0</b><span>mil puestos de trabajo directos e indirectos</span></div>
+      <div class="num"><b data-n="70">0</b><span>% de la mano de obra es femenina</span></div>
+      <div class="num"><b>1 de 5</b><span>camarones que circulan en el mundo es ecuatoriano</span></div>
+      <div class="num"><b>≈ 6 %</b><span>del PIB del país</span></div>
+    </div>
+
+    <h3 style="margin-top:60px">La crianza, paso a paso</h3>
+    <ol class="steps">
+      <li class="rv"><h3>Semilla</h3><p>Al principio se usaban postlarvas silvestres. Desde los años ochenta nacen en laboratorios, y hoy son la única fuente de semilla.</p></li>
+      <li class="rv"><h3>Piscinas listas</h3><p>Después de cada cosecha se eliminan depredadores y competidores del fondo con cloro granulado o barbasco molido.</p></li>
+      <li class="rv"><h3>Pre-cría</h3><p>Las crías pasan de 10 a 20 días en estanques pequeños, con 1 a 2 millones de postlarvas por hectárea.</p></li>
+      <li class="rv"><h3>Engorde</h3><p>Primero se estimula el alimento natural (fitoplancton); luego se da balanceado. El peso se mide cada semana y la biomasa cada quincena.</p></li>
+      <li class="rv"><h3>Cosecha de noche</h3><p>Al llegar a la talla comercial se coordina con la empacadora, se baja el agua un día antes y se pesca de noche con red tipo bolso.</p></li>
+      <li class="rv"><h3>Empaque y mundo</h3><p>Furgones con hielo llevan el camarón a las empacadoras de Guayaquil y Durán. En 2019, el 74 % salía entero con cabeza; en 2025, el 44 %: el resto es sin cabeza o con valor agregado.</p></li>
+    </ol>
+
+    <div class="imgs">
+      <figure class="rv"><img src="images/postlarvas.jpg" alt="Una mano sostiene una red con postlarvas de camarón recién sacadas del agua oscura de un estanque" loading="lazy" width="1280" height="853"><figcaption>Postlarvas, las crías que se siembran. Foto ilustrativa de un autor de habla alemana (Rgpb, CC BY-SA 4.0); no se indica que sea de Ecuador.</figcaption></figure>
+      <figure class="rv"><img src="images/penaeus-vannamei.jpg" alt="Camarón blanco del Pacífico visto de lado, casi transparente, con sus largas antenas sobre una superficie clara" loading="lazy" width="1280" height="847"><figcaption>El camarón blanco del Pacífico (<i>Penaeus vannamei</i>), la especie que se cultiva en Ecuador. Fotografía de dominio público; no se indica el lugar.</figcaption></figure>
+      <figure class="rv"><img src="images/piscina-camaronera.jpg" alt="Trabajadores junto a la compuerta de una piscina camaronera, durante una faena de campo" loading="lazy" width="500" height="667"><figcaption>Trabajadores en una piscina camaronera (foto de 2012; el archivo no precisa el lugar). Foto: Eddymero1990, CC BY-SA 3.0.</figcaption></figure>
+      <figure class="rv"><img src="images/puerto-bolivar.jpg" alt="Botes pesqueros de colores amarrados junto al muelle de Puerto Bolívar, en Machala" loading="lazy" width="1280" height="853"><figcaption>Muelle de Puerto Bolívar, Machala, El Oro. Foto ilustrativa del lugar; no muestra camarón. Ministerio de Turismo del Ecuador, CC BY-SA 2.0.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORA -->
+<section id="explora">
+  <div class="wrap">
+    <p class="eyebrow">Explora</p>
+    <h2>El sur del Ecuador, donde todo empezó</h2>
+    <p class="lead">El marcador señala Arenillas, el cantón de El Oro donde el estudio de la ESPOL sitúa los primeros cultivos. A su alrededor están Santa Rosa, Machala y el Golfo de Guayaquil.</p>
+    <div class="map rv" style="margin-top:30px">
+      <iframe title="Mapa de OpenStreetMap con el sur de El Oro y el marcador en Arenillas" loading="lazy" src="https://www.openstreetmap.org/export/embed.html?bbox=-80.40%2C-3.75%2C-79.65%2C-3.15&amp;layer=mapnik&amp;marker=-3.55%2C-80.06"></iframe>
+    </div>
+    <p style="font-size:.85rem;color:var(--graf-2);margin-top:8px">Mapa: © colaboradores de <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.</p>
+
+    <div class="curio rv">
+      <div><b>Una empresa con nombre de crustáceo</b><p>La primera camaronera, de 1968, se llamó Langostinos Cía. Ltda.</p></div>
+      <div><b>Un sector mayoritariamente femenino</b><p>El 70 % de la mano de obra es femenina, según la Cámara Nacional de Acuacultura.</p></div>
+      <div><b>Del cuerpo entero al valor agregado</b><p>Los productos pelados, desvenados o procesados crecieron un 324 % y ya son el 31 % de lo exportado.</p></div>
+    </div>
+
+    <div class="quiz rv">
+      <h3>Pon a prueba lo aprendido</h3>
+      <p id="qprog" aria-live="polite"></p>
+      <div id="qbody"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FUENTES -->
+<section id="fuentes" class="sand">
+  <div class="wrap">
+    <p class="eyebrow">Fuentes</p>
+    <h2>De dónde sale cada dato</h2>
+    <p class="lead">Los textos están escritos con palabras propias. Cada cifra se comprobó en el texto de la fuente, consultada el 18 de diciembre de 2026.</p>
+    <ol class="src">
+      <li><b>Caracterización y propuesta técnica de la acuicultura en el sector de Arenillas, provincia de El Oro.</b> Durazno, Jiménez, Moral y Barbieri, Escuela Superior Politécnica del Litoral (ESPOL), 2008. <a href="https://www.dspace.espol.edu.ec/bitstream/123456789/1696/1/3273.pdf">dspace.espol.edu.ec</a></li>
+      <li><b>La industria de cultivo de camarón en Ecuador, parte 1.</b> Yahira Piedrahita, Global Seafood Alliance (Advocate), 23 de julio de 2018. <a href="https://www.globalseafood.org/advocate/la-industria-de-cultivo-de-cama">globalseafood.org</a></li>
+      <li><b>Camarón ecuatoriano domina mercado global: $8 mil millones en exportaciones en 2025.</b> Allen Panchana, El Diario (Manabí), 22 de enero de 2026. <a href="https://www.eldiario.ec/ecuador/camaron-ecuatoriano-domina-mercado-global-8-mil-millones-en-exportaciones-en-2025-22012026/">eldiario.ec</a></li>
+      <li><b>El camarón lidera exportaciones del 2025 en Ecuador y supera al petróleo.</b> Jaime Ugalde Moreira, El Diario, 12 de febrero de 2026. <a href="https://www.eldiario.ec/lamarea/el-camaron-lidera-exportaciones-del-2025-en-ecuador-y-supera-al-petroleo-12022026/">eldiario.ec</a></li>
+      <li><b>La industria camaronera ecuatoriana multiplicó por diez sus exportaciones en 16 años.</b> Redacción El Diario (con datos de Forbes Ecuador y Glunashrimp), 11 de marzo de 2026. <a href="https://www.eldiario.ec/centro/la-industria-camaronera-ecuatoriana-multiplico-por-diez-sus-exportaciones-en-16-anos-11032026/">eldiario.ec</a></li>
+      <li><b>El Niño pone en riesgo 110 000 hectáreas de camarón ecuatoriano en un año de ventas récord.</b> El Comercio (datos de la CNA y Expordata), 18 de diciembre de 2026. <a href="https://www.elcomercio.com/actualidad/negocios/el-nino-riesgo-110-000-hectareas-camaron-ecuatoriano-ventas-record/">elcomercio.com</a></li>
+    </ol>
+
+    <div class="note">
+      <h3>Aclaraciones sobre las cifras</h3>
+      <ul>
+        <li><b>Valor de 2025.</b> El Diario publicó en enero una proyección de unos USD 8.000 millones y en febrero la cifra final de USD 8.401 millones. Aquí se usa la final. Los porcentajes de crecimiento de esas notas no coinciden entre sí, por eso no se citan.</li>
+        <li><b>Superficie.</b> Piedrahita (2018) da 213.032 hectáreas para 2015; El Diario (2026), citando a la Cámara Nacional de Acuacultura, habla de «más de 230.000». Son años distintos. El reparto por provincias (60/15/9/9/7 %) es el que cita esa nota.</li>
+        <li><b>Origen.</b> Los datos de 1962 y 1968 vienen de un solo estudio, centrado en Arenillas; otros textos pueden situar el comienzo en otro punto de El Oro.</li>
+        <li><b>2026.</b> Los USD 6.561 millones (enero–agosto) son de Expordata de Fedexpor; los 4.942 millones de 2025 son de la Cámara Nacional de Acuacultura. Son dos fuentes distintas.</li>
+      </ul>
+    </div>
+
+    <h3 style="margin-top:50px">Créditos de las imágenes</h3>
+    <div class="tw">
+      <table>
+        <thead><tr><th>Archivo</th><th>Autor</th><th>Licencia</th><th>Enlace</th></tr></thead>
+        <tbody id="creditos"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Unidad Educativa «Carmen Mora de Encalada»</b><br>
+    Pasaje, El Oro, Ecuador · Año lectivo 2026–2027
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var rm=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* menú */
+  var b=document.getElementById('burger'),m=document.getElementById('menu');
+  function cerrar(){m.classList.remove('open');b.setAttribute('aria-expanded','false');b.setAttribute('aria-label','Abrir el menú')}
+  b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Cerrar el menú':'Abrir el menú')});
+  m.addEventListener('click',function(e){if(e.target.tagName==='A')cerrar()});
+  /* enlace activo */
+  var ids=['inicio','historia','proceso','explora','fuentes'],links={};
+  document.querySelectorAll('nav a').forEach(function(a){links[a.getAttribute('href').slice(1)]=a});
+  function act(){var y=window.scrollY+120,cur='inicio';ids.forEach(function(i){var el=document.getElementById(i);if(el&&el.offsetTop<=y)cur=i});
+    Object.keys(links).forEach(function(k){links[k].classList.toggle('act',k===cur);if(k===cur)links[k].setAttribute('aria-current','true');else links[k].removeAttribute('aria-current')})}
+  window.addEventListener('scroll',act,{passive:true});act();
+  /* revelado, barras y contadores */
+  function fmt(n){return n.toLocaleString('es-EC')}
+  function count(el){var t=+el.dataset.n;if(rm){el.textContent=fmt(t);return}var s=null;function f(ts){if(!s)s=ts;var p=Math.min((ts-s)/1500,1);el.textContent=fmt(Math.round(t*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)}
+  function sbar(){document.querySelectorAll('#sbar .t div').forEach(function(x){x.style.width=(x.dataset.w/60*100)+'%'})}
+  function cols(){document.querySelectorAll('#cols .b').forEach(function(x){x.style.height=(x.dataset.v/3074*88)+'%'})}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;var el=e.target;el.classList.add('in');
+    el.querySelectorAll('[data-n]').forEach(function(c){if(!c.done){c.done=1;count(c)}});
+    if(el.querySelector('#sbar'))sbar();if(el.querySelector('#cols'))cols();io.unobserve(el)})},{threshold:.15});
+  document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+  if(rm){document.querySelectorAll('[data-n]').forEach(function(c){c.textContent=fmt(+c.dataset.n)});sbar();cols()}
+  /* cuestionario */
+  var Q=[
+   {q:'¿En qué provincia nació la industria camaronera ecuatoriana, con la primera compañía de 1968?',o:['Guayas','El Oro','Esmeraldas','Manabí'],a:1,f:'Fue en Arenillas, El Oro, donde se creó Langostinos Cía. Ltda.'},
+   {q:'¿Qué parte de la superficie camaronera del país está en El Oro?',o:['7 %','15 %','30 %','60 %'],a:1,f:'El Oro tiene alrededor del 15 %, detrás de Guayas con el 60 %.'},
+   {q:'¿Cuánto exportó el sector camaronero en 2025?',o:['USD 2.500 millones','USD 4.942 millones','USD 8.401 millones','USD 20.000 millones'],a:2,f:'Fueron USD 8.401 millones, más que el petróleo (USD 7.750 millones).'},
+   {q:'¿Qué enfermedad golpeó con más fuerza a la industria en el año 2000?',o:['Síndrome de Taura','Mancha blanca','Síndrome de la gaviota','Peste porcina'],a:1,f:'El virus de la mancha blanca: las exportaciones cayeron a 37.700 toneladas y el sector se contrajo un 70 %.'},
+   {q:'De cada cinco camarones que circulan en el mundo, ¿cuántos son ecuatorianos?',o:['Uno','Dos','Tres','Cuatro'],a:0,f:'Uno de cada cinco, según la nota de El Diario de enero de 2026.'}
+  ],i=0,sc=0,body=document.getElementById('qbody'),prog=document.getElementById('qprog');
+  function show(){
+    if(i>=Q.length){prog.textContent='Resultado final';var msg=sc===5?'Dominas el tema.':sc>=3?'Buen trabajo; repasa las secciones donde fallaste.':'Vale la pena volver a leer el recorrido.';
+      body.innerHTML='<p class="score">'+sc+' / '+Q.length+'</p><p>'+msg+'</p><button class="next" id="again" type="button">Intentar de nuevo</button>';
+      document.getElementById('again').onclick=function(){i=0;sc=0;show()};return}
+    var q=Q[i];prog.textContent='Pregunta '+(i+1)+' de '+Q.length+' · Puntaje: '+sc;
+    body.innerHTML='<p class="q">'+q.q+'</p><div class="opts"></div><p class="fb" id="fb" aria-live="polite"></p><button class="next" id="nx" type="button" hidden>'+(i===Q.length-1?'Ver resultado':'Siguiente')+'</button>';
+    var box=body.querySelector('.opts');
+    q.o.forEach(function(t,k){var bt=document.createElement('button');bt.type='button';bt.textContent=t;bt.onclick=function(){
+      var all=box.querySelectorAll('button');all.forEach(function(x){x.disabled=true});
+      all[q.a].classList.add('ok');var fb=document.getElementById('fb');
+      if(k===q.a){sc++;fb.textContent='Correcto. '+q.f}else{bt.classList.add('no');fb.textContent='No es esa. '+q.f}
+      prog.textContent='Pregunta '+(i+1)+' de '+Q.length+' · Puntaje: '+sc;
+      var nx=document.getElementById('nx');nx.hidden=false;nx.focus();nx.onclick=function(){i++;show()}};box.appendChild(bt)});
+  }
+  show();
+  /* créditos */
+  var C=[{"file": "estuario-guayas.jpg", "artist": "NASA Earth Observatory (Lauren Dauphin), datos Landsat del USGS", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Shrimp_Farms_of_the_Guayas_Estuary_(153329_-_oli_20240829_lrg).jpg"}, {"file": "granjas-falso-color.jpg", "artist": "NASA Earth Observatory (Lauren Dauphin), datos Landsat del USGS", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Shrimp_Farms_of_the_Guayas_Estuary_(153329_-_543_oli_20240829_lrg).jpg"}, {"file": "piscina-camaronera.jpg", "artist": "Eddymero1990", "lic": "CC BY-SA 3.0", "page": "https://commons.wikimedia.org/wiki/File:Cosecha.jpg"}, {"file": "penaeus-vannamei.jpg", "artist": "Autor no indicado en Commons", "lic": "Public domain", "page": "https://commons.wikimedia.org/wiki/File:Penaeus_vannamei_01.jpg"}, {"file": "postlarvas.jpg", "artist": "Rgpb", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:PLs_in_Cacher.jpg"}, {"file": "puerto-bolivar.jpg", "artist": "Ministerio de Turismo del Ecuador", "lic": "CC BY-SA 2.0", "page": "https://commons.wikimedia.org/wiki/File:El_Oro_Machala_Puerto_Bolivar_045_(29836066062).jpg"}, {"file": "camaroneras-santa-teresa.jpg", "artist": "Luis albert255", "lic": "CC BY-SA 4.0", "page": "https://commons.wikimedia.org/wiki/File:Camaroneras_de_Santa_Teresa.jpg"}];
+  var tb=document.getElementById('creditos');
+  C.forEach(function(c){var tr=document.createElement('tr');
+    [c.file,c.artist,c.lic].forEach(function(t){var td=document.createElement('td');td.textContent=t;tr.appendChild(td)});
+    var td=document.createElement('td'),a=document.createElement('a');a.href=c.page;a.textContent='Wikimedia Commons';td.appendChild(a);tr.appendChild(td);tb.appendChild(tr)});
+})();
+</script>
+</body>
+</html>
